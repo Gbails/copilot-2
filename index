@@ -1,0 +1,14 @@
+# Web (no JavaScript)
+open https://ch.at
+
+# Terminal
+curl ch.at/?q=hello             # Streams response with curl's default buffering
+curl -N ch.at/?q=hello          # Streams response without buffering (smoother)
+curl ch.at/what-is-rust         # Path-based (cleaner URLs, hyphens become spaces)
+ssh ch.at
+
+# DNS tunneling
+dig @ch.at "what-is-2+2" TXT
+
+# API (OpenAI-compatible, see https://platform.openai.com/docs/api-reference/chat/create)
+curl ch.at/v1/chat/completions --data '{"messages": [{"role": "user", "content": "What is curl? Be brief."}]}'
